@@ -31,7 +31,7 @@ Every real identifier written must be in the host-confirmed inventory. `inherit-
 
 ### 5. Write the configuration
 
-Create the parent directory when needed. Overwrite the whole file so reruns stay idempotent. Use this shape:
+Create the parent directory when needed. Overwrite the whole file so reruns stay idempotent, and drop lines for roles that are not listed here. Use this shape:
 
 ```markdown
 # pstack model configuration
@@ -42,21 +42,10 @@ bug-fix: inherit-parent
 perf-issue: inherit-parent
 hillclimb: inherit-parent
 judgment and prose: inherit-parent
-hardest tasks: inherit-parent
-how explorer: inherit-parent
-how explainer: inherit-parent
-how critics: inherit-parent, inherit-parent, inherit-parent, inherit-parent
-why investigators: inherit-parent
-why synthesizer: inherit-parent
-reflect tooling: inherit-parent
-reflect judgment: inherit-parent
-reflect divergent: inherit-parent
-reflect synthesizer: inherit-parent
-arena runners: inherit-parent, inherit-parent, inherit-parent, inherit-parent
-arena cross-judge pool: inherit-parent
 swarm workers: inherit-parent
-architect runners: inherit-parent, inherit-parent
-interrogate reviewers: inherit-parent, inherit-parent, inherit-parent, inherit-parent
+arena runners: inherit-parent, inherit-parent, inherit-parent
+arena cross-judge pool: inherit-parent
+interrogate reviewers: inherit-parent, inherit-parent, inherit-parent
 ```
 
 ### 6. Confirm
@@ -66,3 +55,7 @@ Tell the user which path was written, which roles use confirmed model identifier
 ### 7. Offer a verification skill (optional)
 
 Check whether the project has a way to drive the real app for proof, such as a `verify-*` skill or existing harness. If not, offer once: "Want a project-local verification skill, so agents can drive the app the way a user does and prove changes work?" On yes, invoke **create-verification-skill**. On no, move on.
+
+### 8. Offer a formal verification skill (optional)
+
+If the project has a race, an invariant, or another property that tests rarely reach, and no formal verification skill, offer once to run **create-formal-verification-skill**. On no, move on.

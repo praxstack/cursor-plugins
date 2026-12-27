@@ -1,10 +1,10 @@
 # pstack portability contract
 
-This fork preserves pstack's 44-skill behavior from upstream commit
-`60c641e4fad674784b30abcf9f8915dea39df38d` while making its instructions
-usable by any Agent Skills-compatible host. The 60 skills here are those, plus
-`make-bot-ui` and the 15 that upstream had added by `3f7f415a493a`.
-Upstream's later rewrites of the original 44 are not merged yet.
+This fork carries the 60 pstack skills from upstream commit
+`3f7f415a493a` while making their instructions usable by any Agent
+Skills-compatible host. `harness/` and `docs/harness/` stay exactly as upstream
+ships them. They generate a tree for one host, which the portable skills don't
+need.
 
 ## Portable core
 
