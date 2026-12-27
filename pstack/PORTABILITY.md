@@ -2,7 +2,9 @@
 
 This fork preserves pstack's 44-skill behavior from upstream commit
 `60c641e4fad674784b30abcf9f8915dea39df38d` while making its instructions
-usable by any Agent Skills-compatible host.
+usable by any Agent Skills-compatible host. The 60 skills here are those, plus
+`make-bot-ui` and the 15 that upstream had added by `3f7f415a493a`.
+Upstream's later rewrites of the original 44 are not merged yet.
 
 ## Portable core
 
@@ -21,15 +23,15 @@ tool-call schema.
 ## Adapters
 
 Host-specific delivery may name its host. The Cursor plugin manifest, Cursor
-agent definitions, Benny automations, and Cursor protocol recognition in
-`watch-pr` are adapters, not portable behavior. Portable skills use only
-Agent Skills frontmatter; pstack-specific values live under `metadata` and
-have an equivalent instruction in the body. Other host adapters should be
+agent definitions, Benny automations, the `make-bot-ui` skill, and Cursor
+protocol recognition in `watch-pr` are adapters, not portable behavior.
+Portable skills use only Agent Skills frontmatter; pstack-specific values live
+under `metadata` and have an equivalent instruction in the body. Other host adapters should be
 added only when executable behavior actually differs.
 
 ## Identity and acceptance
 
-The objective, 44 skill names, triggers, playbook routes, safety boundaries,
+The objective, skill names, triggers, playbook routes, safety boundaries,
 and verification intent are human-owned. A genericization change may edit
 wording and capability binding; it may not silently change those invariants.
 

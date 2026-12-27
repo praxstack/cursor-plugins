@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -14,6 +14,8 @@ const allowedFrontmatterFields = new Set([
   "metadata",
   "allowed-tools",
 ]);
+// Skills that exist to drive one host feature. See "Adapters" in PORTABILITY.md.
+const hostSpecificSkills = new Set(["make-bot-ui"]);
 const activationBoundary =
   "**Activation boundary:** execute this skill only when the user or another active pstack skill explicitly routes here.";
 const forbidden = [
@@ -75,13 +77,14 @@ for (const directory of skillDirectories) {
   }
 }
 
-if (skillDirectories.length !== 44) {
-  errors.push(`expected 44 skills, found ${skillDirectories.length}`);
+if (skillDirectories.length !== 60) {
+  errors.push(`expected 60 skills, found ${skillDirectories.length}`);
 }
 
 for (const path of markdownFiles(skillsRoot)) {
   const source = readFileSync(path, "utf8");
-  for (const [pattern, label] of forbidden) {
+  const skill = relative(skillsRoot, path).split(sep)[0];
+  for (const [pattern, label] of hostSpecificSkills.has(skill) ? [] : forbidden) {
     for (const match of source.matchAll(new RegExp(pattern.source, `${pattern.flags}g`))) {
       const line = source.slice(0, match.index).split("\n").length;
       errors.push(`${relative(root, path)}:${line}: ${label}: ${match[0]}`);
@@ -104,4 +107,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log("pstack portable core: 44 skills, no host or model coupling detected");
+console.log("pstack portable core: 60 skills, no host or model coupling detected");
